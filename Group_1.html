@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Final Reflection – Group 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1923;--surface:#182535;--surface2:#1e2f42;
+  --accent:#4a9eda;--accent2:#7ec8f0;
+  --text:#eef2f7;--muted:#7a8fa6;--border:#253347;
+}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-weight:300;display:flex;flex-direction:column;min-height:100vh;}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px;}
+.hdr-left{display:flex;align-items:center;gap:16px;}
+.group-badge{background:var(--accent);color:#fff;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:6px 14px;border-radius:4px;}
+.hdr-title{font-family:'Playfair Display',serif;font-size:1.05rem;opacity:0.8;}
+.hdr-right{display:flex;align-items:center;gap:20px;}
+.total-box{text-align:right;}
+.total-label{font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
+.total-num{font-family:'Playfair Display',serif;font-size:2.2rem;line-height:1;}
+.reset-btn{padding:8px 16px;border-radius:6px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.78rem;cursor:pointer;transition:all 0.2s;}
+.reset-btn:hover{border-color:var(--muted);color:var(--text);}
+
+.strip{background:rgba(255,255,255,0.025);border-bottom:1px solid var(--border);padding:9px 32px;font-size:0.8rem;color:var(--muted);}
+.strip strong{color:var(--accent2);font-weight:500;}
+
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 32px 24px;}
+
+.card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:26px 26px 18px;cursor:pointer;user-select:none;transition:border-color 0.2s,background 0.2s,transform 0.12s,box-shadow 0.2s;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity 0.2s;}
+.card:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.card:hover::before,.card.voted::before{opacity:1;}
+.card.voted{border-color:var(--accent);background:var(--surface2);}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.set-badge{font-size:0.7rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);background:rgba(255,255,255,0.05);padding:4px 10px;border-radius:4px;white-space:nowrap;}
+.count-display{font-family:'Playfair Display',serif;font-size:3.6rem;line-height:1;color:var(--text);transition:transform 0.1s,color 0.15s;}
+.count-display.bump{transform:scale(1.2);color:var(--accent);}
+
+.card-title{font-family:'Playfair Display',serif;font-size:1.12rem;line-height:1.35;margin-bottom:12px;flex:1;}
+.topics{display:flex;flex-direction:column;gap:5px;margin-bottom:16px;}
+.topic-tag{font-size:0.73rem;padding:4px 10px;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--muted);width:fit-content;}
+
+.card-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;margin-top:auto;}
+.tap-hint{font-size:0.7rem;color:var(--muted);}
+.undo-btn{font-size:0.7rem;padding:4px 10px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;transition:all 0.18s;font-family:'Inter',sans-serif;}
+.undo-btn:hover{border-color:var(--muted);color:var(--text);}
+.undo-btn:disabled{opacity:0.2;cursor:default;}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:13px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.bar-section{flex:1;min-width:100px;}
+.bar-label{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline;}
+.bar-count{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);}
+.bar-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width 0.35s ease;width:0%;}
+.summary-note{font-size:0.76rem;color:var(--muted);font-style:italic;text-align:right;min-width:180px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-left">
+    <div class="group-badge">Group 1</div>
+    <div class="hdr-title">Final Reflection &nbsp;·&nbsp; Topic Set Selection</div>
+  </div>
+  <div class="hdr-right">
+    <div class="total-box">
+      <div class="total-label">Total votes</div>
+      <div class="total-num" id="total">0</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">&#8635; Reset</button>
+  </div>
+</header>
+
+<main>
+  <div class="card" onclick="clickCard(0)">
+    <div class="card-top">
+      <span class="set-badge">Set 1</span>
+      <div class="count-display" id="cnt-0">0</div>
+    </div>
+    <div class="card-title">Why we teach English, and what it means to be 'competent'</div>
+    <div class="topics"><span class="topic-tag">Topic 1 – Aims of ELT</span><span class="topic-tag">Topic 2 – ICC</span></div>
+    <div class="card-footer">
+      <span class="tap-hint">Click to register a vote</span>
+      <button class="undo-btn" id="undo-0" onclick="undo(event,0)" disabled>Undo</button>
+    </div>
+  </div>
+  <div class="card" onclick="clickCard(1)">
+    <div class="card-top">
+      <span class="set-badge">Set 2</span>
+      <div class="count-display" id="cnt-1">0</div>
+    </div>
+    <div class="card-title">From planning intentions to a real lesson in the room</div>
+    <div class="topics"><span class="topic-tag">Topic 5 – Setting Aims & Objectives</span><span class="topic-tag">Topic 7 – Lesson Planning</span></div>
+    <div class="card-footer">
+      <span class="tap-hint">Click to register a vote</span>
+      <button class="undo-btn" id="undo-1" onclick="undo(event,1)" disabled>Undo</button>
+    </div>
+  </div>
+  <div class="card" onclick="clickCard(2)">
+    <div class="card-top">
+      <span class="set-badge">Set 3</span>
+      <div class="count-display" id="cnt-2">0</div>
+    </div>
+    <div class="card-title">The documents that shape what gets taught</div>
+    <div class="topics"><span class="topic-tag">Topic 3 – Curriculum & Syllabus</span><span class="topic-tag">Topic 4 – CEFR & Companion Volume</span></div>
+    <div class="card-footer">
+      <span class="tap-hint">Click to register a vote</span>
+      <button class="undo-btn" id="undo-2" onclick="undo(event,2)" disabled>Undo</button>
+    </div>
+  </div>
+  <div class="card" onclick="clickCard(3)">
+    <div class="card-top">
+      <span class="set-badge">Set 8</span>
+      <div class="count-display" id="cnt-3">0</div>
+    </div>
+    <div class="card-title">When the book on the desk is not enough</div>
+    <div class="topics"><span class="topic-tag">Topic 6 – Activity Design</span><span class="topic-tag">Topic 8 – Textbook Evaluation & Adaptation</span></div>
+    <div class="card-footer">
+      <span class="tap-hint">Click to register a vote</span>
+      <button class="undo-btn" id="undo-3" onclick="undo(event,3)" disabled>Undo</button>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="bar-section">
+    <div class="bar-label"><span id="blbl-0">Set 1 — Why we teach English, and what…</span><span class="bar-count" id="bcnt-0">0</span></div>
+    <div class="bar-track"><div class="bar-fill" id="bar-0"></div></div>
+  </div>
+  <div class="bar-section">
+    <div class="bar-label"><span id="blbl-1">Set 2 — From planning intentions to a …</span><span class="bar-count" id="bcnt-1">0</span></div>
+    <div class="bar-track"><div class="bar-fill" id="bar-1"></div></div>
+  </div>
+  <div class="bar-section">
+    <div class="bar-label"><span id="blbl-2">Set 3 — The documents that shape what …</span><span class="bar-count" id="bcnt-2">0</span></div>
+    <div class="bar-track"><div class="bar-fill" id="bar-2"></div></div>
+  </div>
+  <div class="bar-section">
+    <div class="bar-label"><span id="blbl-3">Set 8 — When the book on the desk is n…</span><span class="bar-count" id="bcnt-3">0</span></div>
+    <div class="bar-track"><div class="bar-fill" id="bar-3"></div></div>
+  </div>
+  <div class="summary-note" id="summary-note">No votes yet</div>
+</footer>
+<script>
+var counts = [0, 0, 0, 0];
+var sets   = [{"num": 1}, {"num": 2}, {"num": 3}, {"num": 8}];
+function clickCard(i){
+  counts[i]++;
+  document.getElementById('card-'+i) && document.querySelectorAll('.card')[i].classList.add('voted');
+  refresh();
+  bump(i);
+}
+function undo(e,i){
+  e.stopPropagation();
+  if(counts[i]>0){counts[i]--;refresh();}
+  if(counts[i]===0) document.querySelectorAll('.card')[i].classList.remove('voted');
+}
+function refresh(){
+  var total=counts.reduce(function(a,b){return a+b;},0);
+  document.getElementById('total').textContent=total;
+  counts.forEach(function(c,i){
+    document.getElementById('cnt-'+i).textContent=c;
+    document.getElementById('bcnt-'+i).textContent=c;
+    document.getElementById('undo-'+i).disabled=c===0;
+  });
+  var max=Math.max.apply(null,counts);
+  counts.forEach(function(c,i){
+    document.getElementById('bar-'+i).style.width=(max>0?Math.round(c/max*100):0)+'%';
+  });
+  var parts=[];
+  counts.forEach(function(c,i){if(c>0)parts.push('Set '+sets[i].num+': '+c+(c===1?' student':' students'));});
+  document.getElementById('summary-note').innerHTML=parts.length?parts.join(' &nbsp;&middot;&nbsp; '):'No votes yet';
+}
+function bump(i){
+  var el=document.getElementById('cnt-'+i);
+  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  setTimeout(function(){el.classList.remove('bump');},180);
+}
+function resetAll(){
+  if(!confirm('Reset all vote counts for Group 1?'))return;
+  counts=counts.map(function(){return 0;});
+  document.querySelectorAll('.card').forEach(function(c){c.classList.remove('voted');});
+  refresh();
+}
+</script>
+</body>
+</html>
